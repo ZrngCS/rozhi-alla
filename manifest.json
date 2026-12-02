@@ -1,25 +1,19 @@
 {
-    "name": "Quiz Pro | یاری پرسیار و وەڵام",
-    "short_name": "Quiz Pro",
-    "description": "A Kurdish and English quiz game with University of Sulaimani questions.",
+    "name": "ڕۆژی ئاڵای کوردستان | یاریی فێرکاری",
+    "short_name": "ڕۆژی ئاڵا",
+    "description": "A bilingual learning quiz created for Kurdistan Flag Day.",
+    "id": "./",
     "start_url": "./index.html",
     "scope": "./",
     "display": "standalone",
-    "orientation": "portrait",
-    "background_color": "#0f172a",
-    "theme_color": "#2563eb",
+    "orientation": "portrait-primary",
+    "background_color": "#071b25",
+    "theme_color": "#278e43",
 
     "icons": [{
-            "src": "icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "any maskable"
-        },
-        {
-            "src": "icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "any maskable"
-        }
-    ]
+        "src": "icon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+    }]
 }

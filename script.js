@@ -4,18 +4,20 @@
    University, President Office and College of Basic Education sites. Sources in README. */
 const UI = {
   ku: {
-    title: "⚡ یاری پرسیار و وەڵام", eyebrow: "زانست • خۆشی • چالاکی", subtitle: "کەتەگۆری و ئاستەکەت هەڵبژێرە، پاشان خۆت تاقی بکەوە.",
-    category: "📚 کەتەگۆری هەڵبژێرە", difficulty: "🎚 ئاست هەڵبژێرە", start: "دەستپێبکە 🚀", language: "🇬🇧 English", light: "☀️ ڕووناک", dark: "🌙 تاریک",
-    selected: "هەڵبژاردن: {category} — {difficulty}", question: "پرسیار {current} لە {total}", correct: "ئافرین! 🎉 {info}", wrong: "نزیک بوو! {info}", time: "کات تەواو بوو! ⏰ {info}",
-    result: "ئەنجامەکەت", score: "⭐ {score} لە {total}", best: "🏅 باشترین سکۆرت لەم بەشە: {score}", again: "دووبارە یاری بکە 🔄", home: "بگەڕێوە بۆ سەرەتا",
-    excellent: "ناوازە! تۆ قەهرەمانی ئەم کەتەگۆرییەیت. 🌟", good: "زۆر باش! جارێکی تر بیکە بۆ ئاستێکی بەرزتر. 💪", retry: "سەرکەوتن بە ڕاهێنانە — جارێکی تر هەوڵ بدە. ✨", footer: "بۆ فێربوون، بیرکردنەوە و پێکەنینێکی بچووک ✨"
+    title: "☀️ یاریی ڕۆژی ئاڵای کوردستان", eyebrow: "١٧ی کانوونی یەکەم • بیرەوەری • یەکگرتوویی", subtitle: "بە فێربوون و یاریکردن، جوانی و مانای ئاڵای ڕەنگینی کوردستان بزانە.",
+    category: "📚 بابەتەکەت هەڵبژێرە", difficulty: "🎚 ئاست هەڵبژێرە", start: "دەست بە یاری بکە ☀️", language: "🇬🇧 English", light: "☀️ ڕووناک", dark: "🌙 تاریک", about: "ℹ️ دەربارەی ئاڵا",
+    selected: "هەڵبژاردن: {category} — {difficulty}", question: "پرسیار {current} لە {total}", correct: "ئافرین! 🎉 {info}", wrong: "وەڵامی ڕاست: {info}", time: "کات تەواو بوو! ⏰ {info}",
+    result: "ئەنجامەکەت", score: "⭐ {score} لە {total}", best: "🏅 باشترین سکۆرت لەم بەشە: {score}", again: "دووبارە یاری بکە 🔄", home: "بگەڕێوە بۆ سەرەتا", share: "هاوبەشی بکە", copied: "ئەنجامەکە کۆپی کرا ✓",
+    excellent: "ناوازە! تۆ قەهرەمانی ئەم کەتەگۆرییەیت. 🌟", good: "زۆر باش! فێربوون بەردەوامە. 💪", retry: "هەموو وەڵامێک هەنگاوێکە بۆ فێربوون — جارێکی تر هەوڵ بدە. ✨", footer: "بۆ ڕۆژی ئاڵای کوردستان — یەکگرتوویی، ئاشتی و هیوا ☀️",
+    factTitle: "💡 زانیارییەکی خێرا", starterNote: "٤ وەڵام • ٢٠ چرکە بۆ هەر پرسیار • دەتوانیت ژمارەی ١–٤ بەکاربهێنیت", streak: "زنجیرە", shortcut: "بۆ هەڵبژاردن، ژمارەی ١ تا ٤ لە کیبۆرد دابگرە.", pause: "یارییەکە کاتی وەستاند تا کاتێک بگەڕێیتەوە بۆ لاپەڕەکە.", learned: "ئەو زانیارییانەی فێربوون", games: "یاری", accuracy: "ڕێژەی ڕاستی", perfect: "تەواو", dialogTitle: "ئاڵای ڕەنگینی کوردستان", dialogLead: "ئەم یارییە بە بۆنەی ڕۆژی ئاڵای کوردستان دروست کراوە؛ بۆ ئەوەی یاری و زانیاری پێکەوە بن.", dialogStart: "ئامادەم بۆ یاری", facts: ["ڕۆژی ئاڵای کوردستان هەموو ساڵە لە ١٧ی کانوونی یەکەم یاد دەکرێتەوە.", "ئاڵاکە سێ نوارەی یەکسانی سوور، سپی و سەوزی هەیە.", "لە ناوەڕاستی ئاڵاکەدا خۆرێکی زێڕین بە ٢١ تیشک هەیە.", "٢١ تیشکەکە بە نەورۆز، ساڵی نوێی کوردی، پەیوەست کراوە."]
   },
   en: {
-    title: "⚡ Quiz Game", eyebrow: "Learn • Play • Challenge", subtitle: "Choose a category and a level, then put your knowledge to the test.",
-    category: "📚 Choose a category", difficulty: "🎚 Choose a difficulty", start: "Start the quiz 🚀", language: "🇮🇶 کوردی", light: "☀️ Light", dark: "🌙 Dark",
-    selected: "Selected: {category} — {difficulty}", question: "Question {current} of {total}", correct: "Correct! 🎉 {info}", wrong: "Close! {info}", time: "Time is up! ⏰ {info}",
-    result: "Your result", score: "⭐ {score} out of {total}", best: "🏅 Your best in this set: {score}", again: "Play again 🔄", home: "Back to home",
-    excellent: "Excellent! You are the champion of this category. 🌟", good: "Very good! Try again at a tougher level. 💪", retry: "Practice makes progress — have another go. ✨", footer: "For learning, thinking, and a small smile ✨"
+    title: "☀️ Kurdistan Flag Day Quiz", eyebrow: "17 December • Memory • Unity", subtitle: "Play, learn, and explore the beauty and meaning of Kurdistan's colourful flag.",
+    category: "📚 Choose a topic", difficulty: "🎚 Choose a level", start: "Start playing ☀️", language: "🇮🇶 کوردی", light: "☀️ Light", dark: "🌙 Dark", about: "ℹ️ About the flag",
+    selected: "Selected: {category} — {difficulty}", question: "Question {current} of {total}", correct: "Correct! 🎉 {info}", wrong: "The right answer: {info}", time: "Time is up! ⏰ {info}",
+    result: "Your result", score: "⭐ {score} out of {total}", best: "🏅 Your best in this set: {score}", again: "Play again 🔄", home: "Back to home", share: "Share result", copied: "Result copied ✓",
+    excellent: "Excellent! You are the champion of this category. 🌟", good: "Very good! Keep learning. 💪", retry: "Every answer is a step toward learning — have another go. ✨", footer: "For Kurdistan Flag Day — unity, peace, and hope ☀️",
+    factTitle: "💡 Quick fact", starterNote: "4 answers • 20 seconds per question • press 1–4 to answer", streak: "streak", shortcut: "Use number keys 1–4 to choose an answer.", pause: "The quiz timer is paused until you return to this page.", learned: "What you learned", games: "games", accuracy: "accuracy", perfect: "perfect", dialogTitle: "Kurdistan's colourful flag", dialogLead: "This learning game was created for Kurdistan Flag Day, bringing play and knowledge together.", dialogStart: "I am ready to play", facts: ["Kurdistan Flag Day is observed every year on 17 December.", "The flag has three equal red, white, and green bands.", "Its centre carries a golden sun with 21 rays.", "The 21 rays are associated with Newroz, the Kurdish New Year."]
   }
 };
 
@@ -23,6 +25,7 @@ const CATEGORIES = {
   math: { icon: "📐", ku: "بیرکاری", en: "Math", hintKu: "ژمارە و لۆجیک", hintEn: "Numbers and logic" },
   programming: { icon: "💻", ku: "کۆد", en: "Programming", hintKu: "وێب و تەکنەلۆژیا", hintEn: "Web and technology" },
   general: { icon: "🌍", ku: "گشتی", en: "General", hintKu: "زانینی گشتی", hintEn: "General knowledge" },
+  flag: { icon: "☀️", ku: "ڕۆژی ئاڵای کوردستان", en: "Kurdistan Flag Day", hintKu: "مێژوو، ڕەنگ و مانای ئاڵا", hintEn: "The flag's history, colours, and meaning" },
   uos: { icon: "🎓", ku: "زانکۆی سلێمانی", en: "University of Sulaimani", hintKu: "زانکۆ، بەشەکان و پەروەردەی بنەڕەتی", hintEn: "University, colleges, and Basic Education" }
 };
 const DIFFICULTIES = { easy: { icon: "🟢", ku: "ئاسان", en: "Easy" }, medium: { icon: "🟡", ku: "مامناوەند", en: "Medium" }, hard: { icon: "🔴", ku: "سەخت", en: "Hard" } };
@@ -90,6 +93,29 @@ const QUESTIONS = {
       question("کام توخم ژمارەی ئەتۆمی ٦ ـیە؟", "Which element has atomic number 6?", ["ئۆکسجین", "کاربۆن", "ئازۆت", "ئاسن"], ["Oxygen", "Carbon", "Nitrogen", "Iron"], 1, "کاربۆن ژمارەی ئەتۆمی ٦ ـیە.", "Carbon has atomic number 6.")
     ]
   },
+  flag: {
+    easy: [
+      question("ڕۆژی ئاڵای کوردستان لە کام ڕۆژێک یاد دەکرێتەوە؟", "On which date is Kurdistan Flag Day observed?", ["١٧ی کانوونی یەکەم", "٢١ی ئادار", "١ی نیسان", "٢٨ی کانوونی یەکەم"], ["17 December", "21 March", "1 April", "28 January"], 0, "ڕۆژی ئاڵا هەموو ساڵە لە ١٧ی کانوونی یەکەم یاد دەکرێتەوە.", "Flag Day is observed every year on 17 December."),
+      question("چەند نوار لە ئاڵای کوردستاندا هەیە؟", "How many horizontal bands are on the Kurdistan flag?", ["٢", "٣", "٤", "٥"], ["2", "3", "4", "5"], 1, "ئاڵاکە سێ نواری یەکسانی سوور، سپی و سەوزی هەیە.", "The flag has three equal red, white, and green bands."),
+      question("کام ڕەنگ لە ناوەڕاستی ئاڵاکەیە؟", "Which colour is in the middle band of the flag?", ["سوور", "سەوز", "سپی", "شین"], ["Red", "Green", "White", "Blue"], 2, "نواری ناوەڕاست سپییە.", "The middle band is white."),
+      question("لە ناوەڕاستی ئاڵای کوردستاندا چی هەیە؟", "What is at the centre of the Kurdistan flag?", ["ئەستێرەی شین", "خۆرێکی زێڕین", "مانگێکی سپی", "دارێکی سەوز"], ["A blue star", "A golden sun", "A white moon", "A green tree"], 1, "خۆرێکی زێڕین لە ناوەڕاستی ئاڵاکەدایە.", "A golden sun is at the flag's centre."),
+      question("خۆری ناوەڕاستی ئاڵاکە چەند تیشکی هەیە؟", "How many rays does the central sun have?", ["١٢", "١٧", "٢١", "٣٠"], ["12", "17", "21", "30"], 2, "خۆرەکە ٢١ تیشکی یەکسانی هەیە.", "The sun has 21 equal rays.")
+    ],
+    medium: [
+      question("ڕێکخستنی دروستی ڕەنگەکانی ئاڵاکە لە سەرەوە بۆ خوارەوە چۆنە؟", "What is the correct top-to-bottom order of the flag colours?", ["سوور، سپی، سەوز", "سەوز، سپی، سوور", "سپی، سوور، سەوز", "سوور، سەوز، سپی"], ["Red, white, green", "Green, white, red", "White, red, green", "Red, green, white"], 0, "لە سەرەوە بۆ خوارەوە: سوور، سپی، سەوز.", "From top to bottom: red, white, green."),
+      question("٢١ تیشکی خۆرەکە زۆرتر بە کام بۆنە پەیوەست کراون؟", "The sun's 21 rays are most closely associated with which celebration?", ["نەورۆز", "کریسمس", "ڕەمەزان", "جەژنەی دەریا"], ["Newroz", "Christmas", "Ramadan", "Sea Festival"], 0, "٢١ تیشکەکە بە نەورۆز و ٢١ی ئادار پەیوەست کراوە.", "The 21 rays are associated with Newroz and 21 March."),
+      question("ڕۆژی ئاڵا لە ساڵی کامدا بە بڕیاری فەرمی دیاری کرا؟", "In which year was 17 December formally designated as Flag Day?", ["١٩٩٢", "١٩٩٩", "٢٠٠٤", "٢٠٢٦"], ["1992", "1999", "2004", "2026"], 2, "بڕیاری ٤٨ لە ساڵی ٢٠٠٤ ڕۆژی ١٧ی کانوونی یەکەمی کردە ڕۆژی ئاڵا.", "Decision 48 in 2004 designated 17 December as Flag Day."),
+      question("ناوی بەناوبانگی کوردی بۆ ئاڵای کوردستان چییە؟", "What is a well-known Kurdish name for the Kurdistan flag?", ["ئاڵای ڕەنگین", "ئاڵای شین", "ئاڵای باران", "ئاڵای دەریا"], ["Alaya Rengîn (Colourful Flag)", "Blue Flag", "Rain Flag", "Sea Flag"], 0, "«ئاڵای ڕەنگین» ناوێکی بەناوبانگە بۆ ئەم ئاڵایە.", "Alaya Rengîn means the colourful flag."),
+      question("کام ڕەنگ لە ژێرەوەی ئاڵای کوردستاندایە؟", "Which colour is at the bottom of the Kurdistan flag?", ["سوور", "سپی", "سەوز", "زەرد"], ["Red", "White", "Green", "Yellow"], 2, "نواری خوارەوە سەوزە.", "The bottom band is green.")
+    ],
+    hard: [
+      question("لە کوێدا خۆرە زێڕینەکە دانراوە؟", "Where is the golden sun positioned on the flag?", ["لە گوشەی سەرەوە", "لە ناوەڕاست", "لە تەنیشت چەپ", "لە ژێرەوە"], ["In the upper corner", "At the centre", "On the left side", "At the bottom"], 1, "خۆرەکە لە ناوەڕاستی سێ نوارەکەدایە.", "The sun is centred across the three bands."),
+      question("نەورۆز زۆربەی کات لە کام ڕێکەوتە یاد دەکرێتەوە؟", "On which date is Newroz commonly celebrated?", ["٢١ی ئادار", "١٧ی کانوونی یەکەم", "١ی تەممووز", "١ی کانوونی دووەم"], ["21 March", "17 December", "1 July", "1 January"], 0, "نەورۆز بە ٢١ی ئادار پەیوەستە.", "Newroz is associated with 21 March."),
+      question("لە ساڵی ١٩٩٢ کام دەزگا ئاڵای ئێستای هەرێمی کوردستانی وەک ئاڵای فەرمی دیاری کرد؟", "Which body declared the current flag the official flag of the Kurdistan Region in 1992?", ["ئەنجومەنی نیشتمانی کوردستان", "یەکێتیی ئەورووپا", "نەتەوە یەکگرتووەکان", "زانکۆی سلێمانی"], ["Kurdistan National Council", "European Union", "United Nations", "University of Sulaimani"], 0, "لە ١٩٩٢ ئەنجومەنی نیشتمانی کوردستان ئاڵای ئێستای وەک نیشان و ئاڵای فەرمی دیاری کرد.", "In 1992, the Kurdistan National Council declared the current design the official flag and symbol."),
+      question("کام لەمانە وەسفێکی ڕاستە بۆ نوارەکانی ئاڵاکە؟", "Which statement correctly describes the flag's bands?", ["سێ نوارەکە یەکسانن", "نواری سپی دوو هێندەی ئەوانی دیکەیە", "تەنها دوو نوار هەیە", "نوارەکان ستوونین"], ["The three bands are equal", "The white band is twice as wide", "There are only two bands", "The bands are vertical"], 0, "هەر سێ نوارەکە پانیی یەکسانیان هەیە.", "All three bands have equal width."),
+      question("کام ڕەنگ لە نیشانی خۆرەکە بەکاردێت؟", "Which colour is used for the sun emblem?", ["زێڕین/زەرد", "سپی", "شین", "ڕەش"], ["Golden/yellow", "White", "Blue", "Black"], 0, "نیشانی ناوەڕاست خۆرێکی زێڕین یان زەردە.", "The central emblem is a golden/yellow sun.")
+    ]
+  },
   uos: {
     easy: [
       question("سەرۆکی ئێستای زانکۆی سلێمانی کێیە؟", "Who is the current President of the University of Sulaimani?", ["پڕۆف. د. کوسەر محەمەد عەلی", "د. گووگڵ", "مامۆستا ChatGPT", "کاپتن زانکۆ"], ["Prof. Dr. Kosar Mohammed Ali", "Dr. Google", "Professor ChatGPT", "Captain University"], 0, "پڕۆف. د. کوسەر محەمەد عەلی لە حوزەیرانی ٢٠٢٢ ـەوە سەرۆکی زانکۆیە.", "Prof. Dr. Kosar Mohammed Ali has been President since June 2022."),
@@ -116,51 +142,193 @@ const QUESTIONS = {
 };
 
 const $ = id => document.getElementById(id);
-const state = { lang: localStorage.getItem("quiz-language") || "ku", category: localStorage.getItem("quiz-category") || "uos", difficulty: localStorage.getItem("quiz-difficulty") || "easy", questions: [], index: 0, score: 0, timer: null, locked: false };
+const ROUND_SECONDS = 20;
+const state = {
+  lang: localStorage.getItem("quiz-language") || "ku",
+  category: localStorage.getItem("quiz-category") || "flag",
+  difficulty: localStorage.getItem("quiz-difficulty") || "easy",
+  questions: [], index: 0, score: 0, streak: 0, timer: null, advanceTimer: null,
+  remaining: ROUND_SECONDS, locked: false, visibilityPaused: false, learned: []
+};
 const text = entry => entry[state.lang];
 const fmt = (template, values) => Object.entries(values).reduce((result, [key, value]) => result.replaceAll(`{${key}}`, value), template);
-const num = value => state.lang === "ku" ? String(value).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(value);
+const num = value => state.lang === "ku" ? String(value).replace(/[0-9]/g, digit => "٠١٢٣٤٥٦٧٨٩"[digit]) : String(value);
 const shuffle = list => { const copy = [...list]; for (let i = copy.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; };
+const activeGame = () => !$("game").classList.contains("hidden");
 const saveSetup = () => { localStorage.setItem("quiz-language", state.lang); localStorage.setItem("quiz-category", state.category); localStorage.setItem("quiz-difficulty", state.difficulty); };
+const readStats = () => { try { return JSON.parse(localStorage.getItem("flag-quiz-stats")) || { games: 0, correct: 0, questions: 0, perfect: 0 }; } catch { return { games: 0, correct: 0, questions: 0, perfect: 0 }; } };
+const writeStats = stats => localStorage.setItem("flag-quiz-stats", JSON.stringify(stats));
+
+function makeChoice(key, item, type) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `choice ${key === state[type] ? "active" : ""}${key === "flag" ? " flag-choice" : ""}`;
+  button.setAttribute("aria-pressed", String(key === state[type]));
+  const label = document.createElement("strong");
+  label.textContent = `${item.icon} ${text(item)}`;
+  button.append(label);
+  if (type === "category") {
+    const hint = document.createElement("small");
+    hint.textContent = state.lang === "ku" ? item.hintKu : item.hintEn;
+    button.append(hint);
+  }
+  button.addEventListener("click", () => { state[type] = key; saveSetup(); renderMenu(); });
+  return button;
+}
 
 function renderMenu() {
   const ui = UI[state.lang];
-  document.documentElement.lang = state.lang; document.documentElement.dir = state.lang === "ku" ? "rtl" : "ltr"; document.title = ui.title;
-  $("eyebrow").textContent = ui.eyebrow; $("title").textContent = ui.title; $("subtitle").textContent = ui.subtitle; $("categoryLabel").textContent = ui.category; $("difficultyLabel").textContent = ui.difficulty; $("startButton").textContent = ui.start; $("languageButton").textContent = ui.language; $("themeButton").textContent = document.body.classList.contains("light") ? ui.dark : ui.light; $("footer").textContent = ui.footer;
-  $("categoryChoices").replaceChildren(...Object.entries(CATEGORIES).map(([key, item]) => {
-    const button = document.createElement("button"); button.type = "button"; button.className = `choice ${key === state.category ? "active" : ""}`; button.setAttribute("aria-pressed", String(key === state.category)); button.innerHTML = `<strong>${item.icon} ${text(item)}</strong><small>${state.lang === "ku" ? item.hintKu : item.hintEn}</small>`;
-    button.addEventListener("click", () => { state.category = key; saveSetup(); renderMenu(); }); return button;
-  }));
-  $("difficultyChoices").replaceChildren(...Object.entries(DIFFICULTIES).map(([key, item]) => {
-    const button = document.createElement("button"); button.type = "button"; button.className = `choice ${key === state.difficulty ? "active" : ""}`; button.setAttribute("aria-pressed", String(key === state.difficulty)); button.textContent = `${item.icon} ${text(item)}`;
-    button.addEventListener("click", () => { state.difficulty = key; saveSetup(); renderMenu(); }); return button;
-  }));
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ku" ? "rtl" : "ltr";
+  document.title = ui.title;
+  $("eyebrow").textContent = ui.eyebrow; $("title").textContent = ui.title; $("subtitle").textContent = ui.subtitle;
+  $("categoryLabel").textContent = ui.category; $("difficultyLabel").textContent = ui.difficulty; $("startButton").textContent = ui.start;
+  $("starterNote").textContent = ui.starterNote; $("languageButton").textContent = ui.language; $("themeButton").textContent = document.body.classList.contains("light") ? ui.dark : ui.light;
+  $("infoButton").textContent = ui.about; $("footer").textContent = ui.footer; $("shortcutHint").textContent = ui.shortcut; $("pauseText").textContent = ui.pause;
+  $("categoryChoices").replaceChildren(...Object.entries(CATEGORIES).map(([key, item]) => makeChoice(key, item, "category")));
+  $("difficultyChoices").replaceChildren(...Object.entries(DIFFICULTIES).map(([key, item]) => makeChoice(key, item, "difficulty")));
   $("selectionNote").textContent = fmt(ui.selected, { category: text(CATEGORIES[state.category]), difficulty: text(DIFFICULTIES[state.difficulty]) });
+  $("flagFactTitle").textContent = ui.factTitle;
+  const dailyFact = ui.facts[new Date().getDate() % ui.facts.length];
+  $("flagFact").textContent = dailyFact;
+  const stats = readStats();
+  const accuracy = stats.questions ? Math.round(stats.correct / stats.questions * 100) : 0;
+  $("playerStats").replaceChildren(...[
+    `🎮 ${num(stats.games)} ${ui.games}`, `🎯 ${num(accuracy)}٪ ${ui.accuracy}`, `☀️ ${num(stats.perfect)} ${ui.perfect}`
+  ].map(label => { const chip = document.createElement("span"); chip.className = "stat-chip"; chip.textContent = label; return chip; }));
+  renderDialog();
 }
 
-function startQuiz() { clearInterval(state.timer); state.questions = shuffle(QUESTIONS[state.category][state.difficulty]); state.index = 0; state.score = 0; $("menu").classList.add("hidden"); $("result").classList.add("hidden"); $("game").classList.remove("hidden"); showQuestion(); }
+function renderDialog() {
+  const ui = UI[state.lang];
+  $("aboutTitle").textContent = ui.dialogTitle; $("aboutLead").textContent = ui.dialogLead; $("dialogStart").textContent = ui.dialogStart;
+  $("closeDialog").setAttribute("aria-label", state.lang === "ku" ? "داخستن" : "Close");
+  $("aboutFacts").replaceChildren(...ui.facts.map(fact => { const item = document.createElement("li"); item.textContent = fact; return item; }));
+}
+
+function clearRoundTimers() { clearInterval(state.timer); clearTimeout(state.advanceTimer); state.timer = null; state.advanceTimer = null; }
+function startQuiz() {
+  clearRoundTimers();
+  state.questions = shuffle(QUESTIONS[state.category][state.difficulty]);
+  state.index = 0; state.score = 0; state.streak = 0; state.learned = []; state.locked = false; state.visibilityPaused = false;
+  $("pauseBanner").classList.add("hidden"); $("menu").classList.add("hidden"); $("result").classList.add("hidden"); $("game").classList.remove("hidden");
+  showQuestion();
+}
+
 function showQuestion() {
   if (state.index >= state.questions.length) return finishQuiz();
-  state.locked = false; const item = state.questions[state.index]; const answers = shuffle(item.a[state.lang].map((answer, original) => ({ answer, original })));
-  $("questionCounter").textContent = fmt(UI[state.lang].question, { current: num(state.index + 1), total: num(state.questions.length) }); $("score").textContent = num(state.score); $("question").textContent = item.q[state.lang]; $("feedback").textContent = ""; $("quizProgress").style.width = `${state.index / state.questions.length * 100}%`;
-  $("answers").replaceChildren(...answers.map(itemAnswer => { const button = document.createElement("button"); button.type = "button"; button.className = "answer"; button.textContent = itemAnswer.answer; button.addEventListener("click", () => answer(itemAnswer.original, button)); return button; })); startTimer();
+  state.locked = false; state.visibilityPaused = false; $("pauseBanner").classList.add("hidden");
+  const item = state.questions[state.index];
+  const answers = shuffle(item.a[state.lang].map((answer, original) => ({ answer, original })));
+  $("questionCounter").textContent = fmt(UI[state.lang].question, { current: num(state.index + 1), total: num(state.questions.length) });
+  $("score").textContent = num(state.score); $("streak").textContent = num(state.streak); $("question").textContent = item.q[state.lang];
+  $("feedback").replaceChildren(); $("quizProgress").style.width = `${state.index / state.questions.length * 100}%`;
+  $("answers").replaceChildren(...answers.map((itemAnswer, index) => {
+    const button = document.createElement("button"); button.type = "button"; button.className = "answer"; button.dataset.answer = String(itemAnswer.original);
+    const key = document.createElement("span"); key.className = "answer-key"; key.textContent = num(index + 1);
+    const label = document.createElement("span"); label.textContent = itemAnswer.answer;
+    button.append(key, label); button.addEventListener("click", () => answer(itemAnswer.original, button)); return button;
+  }));
+  startTimer(true);
 }
-function startTimer() {
-  let remaining = 15; clearInterval(state.timer); $("timer").textContent = num(remaining); $("timeProgress").style.width = "100%"; $("timerPill").classList.remove("danger");
-  state.timer = setInterval(() => { remaining -= 1; $("timer").textContent = num(Math.max(remaining, 0)); $("timeProgress").style.width = `${Math.max(remaining, 0) / 15 * 100}%`; $("timerPill").classList.toggle("danger", remaining <= 5); if (remaining <= 0) answer(null, null); }, 1000);
+
+function paintTimer() {
+  const remaining = Math.max(state.remaining, 0);
+  $("timer").textContent = num(remaining); $("timeProgress").style.width = `${remaining / ROUND_SECONDS * 100}%`;
+  $("timerPill").classList.toggle("danger", remaining <= 5);
 }
+function startTimer(reset) {
+  clearInterval(state.timer);
+  if (reset) state.remaining = ROUND_SECONDS;
+  paintTimer();
+  state.deadline = Date.now() + state.remaining * 1000;
+  state.timer = window.setInterval(() => {
+    state.remaining = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+    paintTimer();
+    if (state.remaining <= 0) answer(null, null);
+  }, 200);
+}
+
 function answer(answerIndex, selected) {
-  if (state.locked) return; state.locked = true; clearInterval(state.timer); const item = state.questions[state.index]; const right = answerIndex === item.c; const correctAnswer = item.a[state.lang][item.c];
-  [...document.querySelectorAll("#answers .answer")].forEach(button => { button.disabled = true; if (button.textContent === correctAnswer) button.classList.add("correct"); }); if (selected && !right) selected.classList.add("wrong"); if (right) state.score += 1; if (navigator.vibrate) navigator.vibrate(right ? 50 : [50, 45, 50]); $("score").textContent = num(state.score);
-  const kind = answerIndex === null ? "time" : right ? "correct" : "wrong"; $("feedback").textContent = fmt(UI[state.lang][kind], { info: item.info[state.lang] }); window.setTimeout(() => { state.index += 1; showQuestion(); }, 1500);
+  if (state.locked || state.visibilityPaused) return;
+  state.locked = true; clearInterval(state.timer);
+  const item = state.questions[state.index]; const right = answerIndex === item.c;
+  document.querySelectorAll("#answers .answer").forEach(button => {
+    button.disabled = true;
+    if (Number(button.dataset.answer) === item.c) button.classList.add("correct");
+  });
+  if (selected && !right) selected.classList.add("wrong");
+  if (right) { state.score += 1; state.streak += 1; } else state.streak = 0;
+  state.learned.push(item);
+  if (navigator.vibrate) navigator.vibrate(right ? 55 : [45, 40, 45]);
+  $("score").textContent = num(state.score); $("streak").textContent = num(state.streak);
+  const kind = answerIndex === null ? "time" : right ? "correct" : "wrong";
+  const lead = document.createElement("strong"); lead.textContent = UI[state.lang][kind].replace(" {info}", "");
+  const detail = document.createTextNode(item.info[state.lang]);
+  $("feedback").replaceChildren(lead, detail);
+  state.advanceTimer = window.setTimeout(() => { state.index += 1; showQuestion(); }, 1800);
 }
+
+function renderLearnedFacts() {
+  const ui = UI[state.lang]; const heading = document.createElement("h3"); heading.textContent = ui.learned;
+  const grid = document.createElement("div"); grid.className = "fact-grid";
+  state.learned.forEach((item, index) => {
+    const card = document.createElement("div"); card.className = "fact-item";
+    const question = document.createElement("strong"); question.textContent = `${num(index + 1)}. ${item.q[state.lang]}`;
+    const fact = document.createElement("span"); fact.textContent = item.info[state.lang]; card.append(question, fact); grid.append(card);
+  });
+  $("learned").replaceChildren(heading, grid);
+}
+
+function celebrate() {
+  const colours = ["#ed2024", "#ffca28", "#278e43", "#fffdf5"];
+  const fragment = document.createDocumentFragment();
+  for (let index = 0; index < 46; index += 1) {
+    const piece = document.createElement("i"); piece.style.left = `${Math.random() * 100}%`; piece.style.background = colours[index % colours.length];
+    piece.style.setProperty("--x", `${(Math.random() - .5) * 210}px`); piece.style.animationDelay = `${Math.random() * .3}s`; fragment.append(piece);
+  }
+  $("confetti").replaceChildren(fragment);
+  window.setTimeout(() => $("confetti").replaceChildren(), 2300);
+}
+
 function finishQuiz() {
-  clearInterval(state.timer); $("game").classList.add("hidden"); $("result").classList.remove("hidden"); const total = state.questions.length; const key = `quiz-best-${state.category}-${state.difficulty}`; const best = Math.max(state.score, Number(localStorage.getItem(key) || 0)); localStorage.setItem(key, String(best)); const ui = UI[state.lang];
-  $("resultTitle").textContent = ui.result; $("finalScore").textContent = fmt(ui.score, { score: num(state.score), total: num(total) }); $("bestScore").textContent = fmt(ui.best, { score: num(best) }); $("resultMessage").textContent = state.score / total >= .8 ? ui.excellent : state.score / total >= .5 ? ui.good : ui.retry; $("againButton").textContent = ui.again; $("homeButton").textContent = ui.home;
+  clearRoundTimers(); $("game").classList.add("hidden"); $("result").classList.remove("hidden");
+  const total = state.questions.length; const key = `quiz-best-${state.category}-${state.difficulty}`; const previousBest = Number(localStorage.getItem(key) || 0);
+  const best = Math.max(state.score, previousBest); localStorage.setItem(key, String(best));
+  const stats = readStats(); stats.games += 1; stats.correct += state.score; stats.questions += total; if (state.score === total) stats.perfect += 1; writeStats(stats);
+  const ui = UI[state.lang]; const ratio = state.score / total;
+  $("resultMark").textContent = ratio === 1 ? "☀️" : ratio >= .8 ? "🏆" : ratio >= .5 ? "🌿" : "✨";
+  $("resultTitle").textContent = ui.result; $("finalScore").textContent = fmt(ui.score, { score: num(state.score), total: num(total) });
+  $("bestScore").textContent = fmt(ui.best, { score: num(best) }); $("resultMessage").textContent = ratio >= .8 ? ui.excellent : ratio >= .5 ? ui.good : ui.retry;
+  $("againButton").textContent = ui.again; $("shareButton").textContent = ui.share; $("homeButton").textContent = ui.home;
+  renderLearnedFacts(); if (ratio >= .8) celebrate();
 }
-function goHome() { clearInterval(state.timer); $("game").classList.add("hidden"); $("result").classList.add("hidden"); $("menu").classList.remove("hidden"); renderMenu(); }
-$("startButton").addEventListener("click", startQuiz); $("againButton").addEventListener("click", startQuiz); $("homeButton").addEventListener("click", goHome);
-$("languageButton").addEventListener("click", () => { state.lang = state.lang === "ku" ? "en" : "ku"; saveSetup(); renderMenu(); });
+
+function goHome() { clearRoundTimers(); state.visibilityPaused = false; $("game").classList.add("hidden"); $("result").classList.add("hidden"); $("menu").classList.remove("hidden"); renderMenu(); }
+async function shareResult() {
+  const ui = UI[state.lang]; const message = state.lang === "ku" ? `لە یاریی ڕۆژی ئاڵای کوردستان ${num(state.score)} لە ${num(state.questions.length)}م وەرگرت! ☀️` : `I scored ${state.score}/${state.questions.length} in the Kurdistan Flag Day Quiz! ☀️`;
+  try {
+    if (navigator.share) await navigator.share({ title: ui.title, text: message });
+    else if (navigator.clipboard) await navigator.clipboard.writeText(message);
+    else return;
+    $("shareButton").textContent = ui.copied; window.setTimeout(() => { $("shareButton").textContent = ui.share; }, 2200);
+  } catch (error) { if (error.name !== "AbortError") console.warn("Sharing failed:", error); }
+}
+
+$("startButton").addEventListener("click", startQuiz); $("againButton").addEventListener("click", startQuiz); $("homeButton").addEventListener("click", goHome); $("shareButton").addEventListener("click", shareResult);
+$("languageButton").addEventListener("click", () => { if (activeGame()) return; state.lang = state.lang === "ku" ? "en" : "ku"; saveSetup(); renderMenu(); });
 $("themeButton").addEventListener("click", () => { document.body.classList.toggle("light"); localStorage.setItem("quiz-theme", document.body.classList.contains("light") ? "light" : "dark"); renderMenu(); });
-if (localStorage.getItem("quiz-theme") === "light") document.body.classList.add("light"); renderMenu();
+$("infoButton").addEventListener("click", () => $("aboutDialog").showModal()); $("closeDialog").addEventListener("click", () => $("aboutDialog").close()); $("dialogStart").addEventListener("click", () => { $("aboutDialog").close(); startQuiz(); });
+document.addEventListener("keydown", event => {
+  if (!activeGame() || state.locked || state.visibilityPaused || event.altKey || event.ctrlKey || event.metaKey) return;
+  const index = Number(event.key) - 1; const answers = [...document.querySelectorAll("#answers .answer")];
+  if (index >= 0 && index < answers.length) { event.preventDefault(); answers[index].click(); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!activeGame() || state.locked) return;
+  if (document.hidden) { state.visibilityPaused = true; clearInterval(state.timer); $("pauseBanner").classList.remove("hidden"); }
+  else if (state.visibilityPaused) { state.visibilityPaused = false; $("pauseBanner").classList.add("hidden"); startTimer(false); }
+});
+if (localStorage.getItem("quiz-theme") === "light") document.body.classList.add("light");
+renderMenu();
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Service worker registration failed:", error)));
