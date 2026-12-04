@@ -175,25 +175,48 @@ const CATEGORIES = {
 };
 const DIFFICULTIES = { easy: { icon: "🟢", ku: "ئاسان", en: "Easy" }, medium: { icon: "🟡", ku: "مامناوەند", en: "Medium" }, hard: { icon: "🔴", ku: "سەخت", en: "Hard" } };
 
-const question = (ku, en, kuAnswers, enAnswers, correct, kuInfo, enInfo) => ({ q: { ku, en }, a: { ku: kuAnswers, en: enAnswers }, c: correct, info: { ku: kuInfo, en: enInfo } });
+// SVG Image Helpers for Image Questions
+const SVG_ASSETS = {
+    flagSun: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="130" rx="12" fill="#071b25"/><g transform="translate(110,65)"><circle r="42" fill="#ffca28"/><g fill="#ffca28">${Array.from({length:21}).map((_,i)=>` < rect x = "-3.5"
+    y = "-56"
+    width = "7"
+    height = "18"
+    rx = "3.5"
+    transform = "rotate(${i*(360/21)})" / > `).join('')}</g></g></svg>`,
+    flagRatio: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="43.3" fill="#ed2024"/><rect y="43.3" width="220" height="43.3" fill="#ffffff"/><rect y="86.6" width="220" height="43.3" fill="#278e43"/><text x="110" y="70" font-family="sans-serif" font-weight="bold" font-size="20" fill="#333" text-anchor="middle">2 : 3</text></svg>`,
+    uosCap: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="130" rx="12" fill="#132a36"/><path d="M110 30 L180 60 L110 90 L40 60 Z" fill="#ffca28"/><path d="M65 73.5 V95 C65 102 155 102 155 95 V73.5" stroke="#ffca28" stroke-width="4" fill="none"/><rect x="174" y="60" width="6" height="35" fill="#ed2024"/></svg>`,
+    rectMath: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="130" rx="12" fill="#0b222c"/><rect x="40" y="30" width="140" height="70" fill="none" stroke="#ffca28" stroke-width="4" stroke-dasharray="6,4"/><text x="110" y="22" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">سانی = ٦ سم</text><text x="25" y="70" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">بەرزی = ٤ سم</text></svg>`,
+    triangleMath: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="130" rx="12" fill="#0b222c"/><polygon points="40,100 180,100 180,30" fill="none" stroke="#ffca28" stroke-width="4"/><text x="110" y="118" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">بنکە = ٨ سم</text><text x="195" y="70" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">بەرزی = ٦ سم</text></svg>`,
+    codeHtml: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="130" rx="12" fill="#1e1e1e"/><text x="20" y="72" fill="#e5c07b" font-family="monospace" font-size="22" font-weight="bold">&lt;br&gt;</text></svg>`,
+    codeImg: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="130" rx="12" fill="#1e1e1e"/><text x="20" y="72" fill="#61afef" font-family="monospace" font-size="20" font-weight="bold">&lt;img src="..."&gt;</text></svg>`,
+    planetMars: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="130" rx="12" fill="#050e14"/><circle cx="110" cy="65" r="45" fill="#d14e32"/><circle cx="95" cy="50" r="12" fill="#b83b22" opacity="0.6"/><circle cx="130" cy="80" r="8" fill="#b83b22" opacity="0.6"/></svg>`
+};
+
+const question = (ku, en, kuAnswers, enAnswers, correct, kuInfo, enInfo, svg = null) => ({
+    q: { ku, en },
+    a: { ku: kuAnswers, en: enAnswers },
+    c: correct,
+    info: { ku: kuInfo, en: enInfo },
+    svg
+});
 
 const QUESTIONS = {
     flag: {
         easy: [
+            question("ئەم نیشانە بەنرخەی وێنەکە لە ناوەڕاستی ئاڵای کوردستان چەند تیشکی هەیە؟", "How many rays are shown in this golden sun emblem?", ["١٥", "١٧", "٢١", "٢٥"], ["15", "17", "21", "25"], 2, "خۆری زێڕینی ناو ئاڵای کوردستان ٢١ تیشکی یەکسانی هەیە.", "The sun has 21 equal golden rays.", SVG_ASSETS.flagSun),
             question("ڕۆژی ئاڵای کوردستان لە کام ڕۆژ یاد دەکرێتەوە؟", "On which date is Kurdistan Flag Day observed?", ["١٧ی کانوونی یەکەم", "٢١ی ئادار", "١ی نیسان", "٢٨ی کانوونی دووەم"], ["17 December", "21 March", "1 April", "28 January"], 0, "ڕۆژی ئاڵا هەموو ساڵە لە ١٧ی کانوونی یەکەم یاد دەکرێتەوە.", "Flag Day is observed every year on 17 December."),
             question("چەند نوار لە ئاڵای کوردستاندا هەیە؟", "How many horizontal bands are on the Kurdistan flag?", ["٢", "٣", "٤", "٥"], ["2", "3", "4", "5"], 1, "ئاڵاکە سێ نواری یەکسانی سوور، سپی و سەوزی هەیە.", "The flag has three equal red, white, and green bands."),
             question("کام ڕەنگ لە ناوەڕاستی ئاڵاکەیە؟", "Which colour is in the middle band of the flag?", ["سوور", "سەوز", "سپی", "شین"], ["Red", "Green", "White", "Blue"], 2, "نواری ناوەڕاست سپییە.", "The middle band is white."),
             question("لە ناوەڕاستی ئاڵای کوردستاندا چی هەیە؟", "What is at the centre of the Kurdistan flag?", ["ئەستێرەی شین", "خۆرێکی زێڕین", "مانگێکی سپی", "دارێکی سەوز"], ["A blue star", "A golden sun", "A white moon", "A green tree"], 1, "خۆرێکی زێڕین لە ناوەڕاستی ئاڵاکەدایە.", "A golden sun is at the flag's centre."),
-            question("خۆری ناوەڕاستی ئاڵاکە چەند تیشکی هەیە؟", "How many rays does the central sun have?", ["١٢", "١٧", "٢١", "٣٠"], ["12", "17", "21", "30"], 2, "خۆرەکە ٢١ تیشکی یەکسانی هەیە.", "The sun has 21 equal rays."),
             question("ڕەنگی سووری ئاڵای کوردستان هێمای چییە؟", "What does the red color of the Kurdistan flag symbolize?", ["خوێنی شەهیدان و ئازایەتی", "دەریا و ئاسمان", "سامانی کانزایی", "خوێندنگەکان"], ["Sacrifice of martyrs and bravery", "Seas and sky", "Mineral wealth", "Schools"], 0, "ڕەنگی سوور هێمای قوربانیدان و ئازایەتییە.", "Red symbolizes martyrdom and courage."),
             question("ڕەنگی سەوزی ئاڵای کوردستان نیشانەی چییە؟", "What does the green color on the flag represent?", ["سروشت و ئاوەدانی کوردستان", "ئاسفڵتی شەقامەکان", "زستان", "پیشەسازی"], ["Kurdistan's rich nature and life", "Road asphalt", "Winter", "Industry"], 0, "ڕەنگی سەوز نیشانەی سروشتی جوان و دیمەنەکانی کوردستانە.", "Green represents Kurdistan's nature and vitality.")
         ],
         medium: [
+            question("پێوەری ڕەسمیی بەرز و درێژی ئاڵای کوردستان (وەک لە وێنەکەدا دیارە) چەندە؟", "What is the official aspect ratio of the Kurdistan flag shown below?", ["٢ : ٣", "١ : ٢", "٣ : ٤", "١ : ١"], ["2 : 3", "1 : 2", "3 : 4", "1 : 1"], 0, "ڕێژەی ڕەسمی درێژی و بەرزی ئاڵای کوردستان ٢ : ٣ یە.", "The official flag aspect ratio is 2:3.", SVG_ASSETS.flagRatio),
             question("ڕێکخستنی دروستی ڕەنگەکانی ئاڵاکە لە سەرەوە بۆ خوارەوە چۆنە؟", "What is the correct top-to-bottom order of the flag colours?", ["سوور، سپی، سەوز", "سەوز، سپی، سوور", "سپی، سوور، سەوز", "سوور، سەوز، سپی"], ["Red, white, green", "Green, white, red", "White, red, green", "Red, green, white"], 0, "لە سەرەوە بۆ خوارەوە: سوور، سپی، سەوز.", "From top to bottom: red, white, green."),
             question("٢١ تیشکی خۆرەکە زۆرتر بە کام بۆنە پەیوەست کراون؟", "The sun's 21 rays are most closely associated with which celebration?", ["نەورۆز", "کریسمس", "ڕەمەزان", "جەژنەی دەریا"], ["Newroz", "Christmas", "Ramadan", "Sea Festival"], 0, "٢١ تیشکەکە بە نەورۆز و ٢١ی ئادار پەیوەست کراوە.", "The 21 rays are associated with Newroz and 21 March."),
             question("ڕۆژی ئاڵا لە ساڵی کامدا بە بڕیاری فەرمی پەرلەمان دیاری کرا؟", "In which year was 17 December formally designated as Flag Day by Parliament?", ["١٩٩٢", "١٩٩٩", "٢٠٠٤", "٢٠٢٦"], ["1992", "1999", "2004", "2026"], 2, "بڕیاری ٤٨ لە ساڵی ٢٠٠٤ ڕۆژی ١٧ی کانوونی یەکەمی کردە ڕۆژی ئاڵا.", "Decision 48 in 2004 designated 17 December as Flag Day."),
             question("ناوی بەناوبانگی کوردی بۆ ئاڵای کوردستان چییە؟", "What is a well-known Kurdish name for the Kurdistan flag?", ["ئاڵای ڕەنگین", "ئاڵای شین", "ئاڵای باران", "ئاڵای دەریا"], ["Alaya Rengîn (Colourful Flag)", "Blue Flag", "Rain Flag", "Sea Flag"], 0, "«ئاڵای ڕەنگین» ناوێکی بەناوبانگە بۆ ئەم ئاڵایە.", "Alaya Rengîn means the colourful flag."),
-            question("کام ڕەنگ لە ژێرەوەی ئاڵای کوردستاندایە؟", "Which colour is at the bottom of the Kurdistan flag?", ["سوور", "سپی", "سەوز", "زەرد"], ["Red", "White", "Green", "Yellow"], 2, "نواری خوارەوە سەوزە.", "The bottom band is green."),
             question("ڕەنگی سپی ئاڵای کوردستان بە واسیفەی چی دێت؟", "What does the white band in the flag express?", ["ئاشتی، ئازادی و یەکترقبوڵکردن", "تەم و مژ", "شەڕ", "بەفر"], ["Peace, freedom and coexistence", "Fog", "War", "Snow"], 0, "سپی هێمای ئاشتی و پێکەوەژیانە.", "White represents peace and coexistence.")
         ],
         hard: [
@@ -201,45 +224,43 @@ const QUESTIONS = {
             question("نەورۆز زۆربەی کات لە کام ڕێکەوتە یاد دەکرێتەوە؟", "On which date is Newroz commonly celebrated?", ["٢١ی ئادار", "١٧ی کانوونی یەکەم", "١ی تەممووز", "١ی کانوونی دووەم"], ["21 March", "17 December", "1 July", "1 January"], 0, "نەورۆز بە ٢١ی ئادار پەیوەستە.", "Newroz is associated with 21 March."),
             question("لە ساڵی ١٩٩٢ کام دەزگا ئاڵای ئێستای هەرێمی کوردستانی وەک ئاڵای فەرمی دیاری کرد؟", "Which body declared the current flag the official flag of the Kurdistan Region in 1992?", ["ئەنجومەنی نیشتمانی کوردستان", "یەکێتیی ئەورووپا", "نەتەوە یەکگرتووەکان", "زانکۆی سلێمانی"], ["Kurdistan National Council", "European Union", "United Nations", "University of Sulaimani"], 0, "لە ١٩٩٢ ئەنجومەنی نیشتمانی کوردستان ئاڵای ئێستای وەک نیشان و ئاڵای فەرمی دیاری کرد.", "In 1992, the Kurdistan National Council declared the current design the official flag and symbol."),
             question("کام لەمانە وەسفێکی ڕاستە بۆ نوارەکانی ئاڵاکە؟", "Which statement correctly describes the flag's bands?", ["سێ نوارەکە بە پانی یەکسانن", "نواری سپی دوو هێندەی ئەوانی دیکەیە", "تەنها دوو نوار هەیە", "نوارەکان ستوونین"], ["The three bands have equal height", "The white band is twice as wide", "There are only two bands", "The bands are vertical"], 0, "هەر سێ نوارەکە پانیی یەکسانیان هەیە.", "All three bands have equal width."),
-            question("نسبەی پێوەری دروستی بەرزی و درێژی ئاڵای کوردستان چەندە؟", "What is the standard ratio of width to length for the flag?", ["٢:٣", "١:١", "١:٤", "٣:٥"], ["2:3", "1:1", "1:4", "3:5"], 0, "پێوەری ڕەسمی ئاڵای کوردستان نسبەتی 2:3 یە.", "The standard flag aspect ratio is 2:3.")
+            question("سروودی نیشتمانی کوردستان کە لەگەڵ ئاڵاکەدا بەرز دەکرێتەوە ناوی چییە؟", "What is the national anthem of Kurdistan associated with the flag?", ["ئەی ڕەقیب", "نەورۆز", "نیشتمان", "کوردستان"], ["Ey Reqîb", "Newroz", "Nishtiman", "Kurdistan"], 0, "«ئەی ڕەقیب» سروودی فەرمیی نیشتمانیی کوردستانە.", "Ey Reqîb is Kurdistan's official anthem.")
         ]
     },
     uos: {
         easy: [
+            question("ئەم ڕەمزە زانستییە ئاماژەیە بۆ دامەزراوەیەکی کام شاری کوردستان؟", "Which institution in Kurdistan does this academic icon represent?", ["زانکۆی سلێمانی", "زانکۆی پاریس", "مۆزەخانەی بەغدا", "فڕووکەخانە"], ["University of Sulaimani", "University of Paris", "Baghdad Museum", "Airport"], 0, "ئەمە ڕەمزی خوێندنی باڵا و زانکۆی سلێمانییە.", "This represents higher education and UoS.", SVG_ASSETS.uosCap),
             question("سەرۆکی ئێستای زانکۆی سلێمانی کێیە؟", "Who is the current President of the University of Sulaimani?", ["پڕۆف. د. کوسەر محەمەد عەلی", "د. گووگڵ", "مامۆستا ChatGPT", "کاپتن زانکۆ"], ["Prof. Dr. Kosar Mohammed Ali", "Dr. Google", "Professor ChatGPT", "Captain University"], 0, "پڕۆف. د. کوسەر محەمەد عەلی لە حوزەیرانی ٢٠٢٢ ـەوە سەرۆکی زانکۆیە.", "Prof. Dr. Kosar Mohammed Ali has been President since June 2022."),
             question("زانکۆی سلێمانی لە کام شارە؟", "In which city is the University of Sulaimani?", ["سلێمانی", "لەسەر مانگ", "کەرکووک", "بەغدا"], ["Sulaimani", "On the Moon", "Kirkuk", "Baghdad"], 0, "زانکۆ لە شاری سلێمانییە.", "The University is in Sulaimani."),
             question("زانکۆی سلێمانی لە کام ساڵ دامەزرا؟", "In which year was the University of Sulaimani founded?", ["١٩٦٨", "١٨٦٨", "٢٠٦٨", "ساڵی داهاتوو"], ["1968", "1868", "2068", "Next year"], 0, "دامەزراندنی زانکۆ دەگەڕێتەوە بۆ ١٩٦٨.", "The University was founded in 1968."),
-            question("کۆلێژی پەروەردەی بنەڕەتی لە کوێیە؟", "Where is the College of Basic Education located?", ["کامپۆسی نوێ", "ژێر دەریا", "تەنها لە ئۆنلاین", "فرۆکەخانە"], ["New Campus", "Under the sea", "Only online", "Airport"], 0, "کۆلێژی پەروەردەی بنەڕەتی لە کامپۆسی نوێیە.", "The College of Basic Education is at the New Campus."),
-            question("ئامانجی سەرەکی کۆلێژی پەروەردەی بنەڕەتی چییە؟", "What is a main aim of the College of Basic Education?", ["ئامادەکردنی مامۆستای لێهاتوو", "فێرکردنی فڕین", "دروستکردنی ڕۆبۆتی خواردن", "ڕێکخستنی خەو"], ["Preparing capable teachers", "Teaching people to fly", "Building food robots", "Organising sleep"], 0, "کۆلێژەکە مامۆستای لێهاتوو بۆ پەروەردەی بنەڕەتی ئامادە دەکات.", "The College prepares capable teachers for basic education.")
+            question("کۆلێژی پەروەردەی بنەڕەتی لە کوێیە؟", "Where is the College of Basic Education located?", ["کامپۆسی نوێ", "ژێر دەریا", "تەنها لە ئۆنلاین", "فرۆکەخانە"], ["New Campus", "Under the sea", "Only online", "Airport"], 0, "کۆلێژی پەروەردەی بنەڕەتی لە کامپۆسی نوێیە.", "The College of Basic Education is at the New Campus.")
         ],
         medium: [
-            question("کۆلێژی پەروەردەی بنەڕەتی چەند بەشی هەیە؟", "How many departments does the College of Basic Education have?", ["٨", "٣", "١٢", "٥"], ["8", "3", "12", "5"], 0, "بەپێی ڕێبەری فەرمی زانکۆ، ٨ بەشی هەیە.", "The official University guide lists 8 departments."),
+            question("کۆلێژی پەروەردەی بنەڕەتی لە زانکۆی سلێمانی چەند بەشی هەیە؟", "How many departments does the College of Basic Education have?", ["٨", "٣", "١٢", "٥"], ["8", "3", "12", "5"], 0, "بەپێی ڕێبەری فەرمی زانکۆ، ٨ بەشی هەیە.", "The official University guide lists 8 departments."),
             question("کامەیان بەشێکی کۆلێژی پەروەردەی بنەڕەتییە؟", "Which is a department in the College of Basic Education?", ["پەروەردەی تایبەت", "پەروەردەی هەورەکان", "زانستی خەون", "گەشتی کات"], ["Special Education", "Cloud Education", "Dream Science", "Time Travel"], 0, "پەروەردەی تایبەت یەکێکە لە ٨ بەشەکە.", "Special Education is one of its eight departments."),
             question("کام بەش تایبەتە بە تەکنەلۆجیا و بەرنامەسازی؟", "Which department focuses on technology and programming?", ["زانستی کۆمپیوتەر", "زمانی کوردی", "باخچەی منداڵان", "زانستی خواردن"], ["Computer Science", "Kurdish Language", "Kindergarten", "Food Science"], 0, "بەشی زانستی کۆمپیوتەر بۆ تەکنەلۆجیا و بەرنامەسازییە.", "Computer Science focuses on technology and programming."),
-            question("لە کۆلێژەکەدا کام بەش خوێندکار بە ڕاستەوخۆ وەردەگرێت؟", "Which department admits students directly?", ["هونەر", "هەموو بەشەکان", "زانستی کۆمپیوتەر", "هیچ بەشێک"], ["Art", "All departments", "Computer Science", "No department"], 0, "بەشی هونەر بە ڕاستەوخۆ خوێندکار وەردەگرێت.", "The Department of Art admits students directly."),
-            question("توێژینەوەی پەروەردەی بنەڕەتی بە کام زمانان دەتوانێت بێت؟", "In which languages can Basic Education theses/dissertations be written?", ["کوردی، عەرەبی و ئینگلیزی", "تەنها ئیمۆجی", "تەنها لاتینی", "تەنها دەنگ"], ["Kurdish, Arabic, and English", "Emoji only", "Latin only", "Audio only"], 0, "ڕێبەری زانکۆ کوردی، عەرەبی و ئینگلیزی دیاری کردووە.", "The University guide lists Kurdish, Arabic, and English.")
+            question("لە کۆلێژەکەدا کام بەش خوێندکار بە ڕاستەوخۆ وەردەگرێت؟", "Which department admits students directly?", ["هونەر", "هەموو بەشەکان", "زانستی کۆمپیوتەر", "هیچ بەشێک"], ["Art", "All departments", "Computer Science", "No department"], 0, "بەشی هونەر بە ڕاستەوخۆ خوێندکار وەردەگرێت.", "The Department of Art admits students directly.")
         ],
         hard: [
             question("پڕۆف. د. کوسەر محەمەد عەلی لە کام مانگی ساڵی ٢٠٢٢ بووە سەرۆکی زانکۆ؟", "In which month of 2022 did Prof. Dr. Kosar Mohammed Ali become President?", ["حوزەیران", "کانوونی دووەم", "نیسان", "تشرینی دووەم"], ["June", "January", "April", "November"], 0, "دەفتەری سەرۆکایەتی دەڵێت: لە حوزەیرانی ٢٠٢٢ ـەوە.", "The President's Office lists June 2022."),
             question("لە ساڵانی ٢٠٠٣–٢٠٠٤، کۆلێژی پەروەردەی بنەڕەتی بە کام ناو دەستی پێکرد؟", "What was the College of Basic Education called in 2003–2004?", ["کۆلێژی مامۆستایان", "کۆلێژی ئەستێرەناسی", "کۆلێژی ڕۆبۆت", "کۆلێژی خەو"], ["College of Teachers", "College of Astronomy", "College of Robots", "College of Sleep"], 0, "لە ٢٠٠٣–٢٠٠٤ بە ناوی کۆلێژی مامۆستایان دامەزرا.", "It was established as the College of Teachers in 2003–2004."),
-            question("ناوی کۆلێژی مامۆستایان لە کام ساڵی خوێندندا گۆڕا بۆ پەروەردەی بنەڕەتی؟", "In which academic year was it renamed the College of Basic Education?", ["٢٠٠٥–٢٠٠٦", "١٩٦٨–١٩٦٩", "٢٠٢٥–٢٠٢٦", "٢٠١٠–٢٠١١"], ["2005–2006", "1968–1969", "2025–2026", "2010–2011"], 0, "لە ٢٠٠٥–٢٠٠٦ ناوەکە گۆڕا بۆ کۆلێژی پەروەردەی بنەڕەتی.", "It was renamed in 2005–2006."),
-            question("بەشی زمانی کوردی یەکەم وەرزی خوێندکاری خۆی لە کام ساڵی خوێندندا وەرگرت؟", "In which academic year did the Kurdish Language Department admit its first cohort?", ["٢٠١٢–٢٠١٣", "٢٠٠٠–٢٠٠١", "٢٠٢٠–٢٠٢١", "٢٠٦٠–٢٠٦١"], ["2012–2013", "2000–2001", "2020–2021", "2060–2061"], 0, "بەشی زمانی کوردی لە ٢٠١٢–٢٠١٣ یەکەم وەرزی وەرگرت.", "The Kurdish Language Department admitted its first cohort in 2012–2013."),
             question("بەپێی ڕێبەری زانکۆ، زانکۆ بە گشتی چەند کۆلێژ و چەند بەش/لقی هەیە؟", "According to the University guide, how many colleges and departments/branches does UoS have?", ["٢٢ کۆلێژ و ١٠٢ بەش/لق", "٨ کۆلێژ و ٨ بەش", "١٠٠ کۆلێژ و ٢ بەش", "١٥ کۆلێژ و ٤٠ بەش"], ["22 colleges and 102 departments/branches", "8 colleges and 8 departments", "100 colleges and 2 departments", "15 colleges and 40 departments"], 0, "ڕێبەری ساڵی ٢٠٢٦ ژمارەی ٢٢ کۆلێژ و ١٠٢ بەش/لق دەخاتەڕوو.", "The 2026 guide lists 22 colleges and 102 departments/branches.")
         ]
     },
     programming: {
         easy: [
+            question("تاگی HTMLی وێنەکە `<br>` بۆ چی بەکاردێت؟", "What is this HTML tag `<br>` used for?", ["شکاندن و ناردنی دێڕی نوێ", "دروستکردنی وێنە", "گۆڕینی ڕەنگی فۆنت", "داخستنی فۆرم"], ["Line break", "Making an image", "Font color change", "Form close"], 0, "تاگی `<br>` دێڕی کارپێکردن دەباتە خوارەوە (Line break).", "`<br>` inserts a single line break.", SVG_ASSETS.codeHtml),
+            question("تاگی وێنەکە `<img src=\"...\">` لە HTML بۆ چی بەکاردێت؟", "What is the tag `<img src=\"...\">` used for in HTML?", ["پیشاندانی وێنە", "دروستکردنی دەنگ", "کۆدی بیرکاری", "بەستەری ئینتەرنێت"], ["Displaying images", "Playing sound", "Math code", "Internet link"], 0, "تاگی `<img>` بۆ نیشاندانی وێنەیە لەسەر وێبسایت.", "`<img>` is used to display images on a web page.", SVG_ASSETS.codeImg),
             question("HTML بە زۆری بۆ چی بەکاردێت؟", "What is HTML mainly used for?", ["پێکهاتەی وێب", "چێشتلێنان", "دروستکردنی ویندۆز", "شۆردنەوەی مۆبایل"], ["Structuring web pages", "Cooking", "Making Windows", "Washing a phone"], 0, "HTML پێکهاتەی ناوەڕۆکی وێبە.", "HTML structures web content."),
             question("CSS بە زۆری بۆ چی بەکاردێت؟", "What is CSS mainly used for?", ["دیزاین و ڕووکار", "تەنها بنکەدراوە", "فێرکردنی پشیلە", "نەخشەی شار"], ["Styling and layout", "Only databases", "Training cats", "City maps"], 0, "CSS ڕووکار و ڕێکخستنی وێب دەگۆڕێت.", "CSS controls a web page's presentation."),
-            question("کامەیان وێبگەڕێکە (Web Browser)؟", "Which one is a web browser?", ["Google Chrome", "HTML5", "CSS3", "USB Drive"], ["Google Chrome", "HTML5", "CSS3", "USB Drive"], 0, "Chrome وێبگەڕێکە.", "Chrome is a browser."),
-            question("Python چییە؟", "What is Python?", ["زمانی بەرنامەسازی", "جۆرێک چاپکەر", "نەخشەیەکی وێب", "تەنها ناوی ئاژەڵ"], ["A programming language", "A type of printer", "A web map", "Only an animal name"], 0, "Python زمانێکی بەرنامەسازییە.", "Python is a programming language."),
-            question("JavaScript چی ئەنجام دەدات لە وێبڕووکاردا؟", "What does JavaScript provide in web pages?", ["دیانامیکی و کارلێک کردن", "تەنها ڕەنگی پشتەوە", "ڕێکخستنی خێزانی", "خاوێنکردنەوە"], ["Interactivity and dynamic features", "Only background color", "Family organization", "Cleaning"], 0, "JavaScript وێبسایت بەکارلێک (Interactive) دەکات.", "JavaScript brings dynamic interactivity to pages.")
+            question("Python چییە؟", "What is Python?", ["زمانی بەرنامەسازی", "جۆرێک چاپکەر", "نەخشەیەکی وێب", "تەنها ناوی ئاژەڵ"], ["A programming language", "A type of printer", "A web map", "Only an animal name"], 0, "Python زمانێکی بەرنامەسازییە.", "Python is a programming language.")
         ],
         medium: [
             question("PHP بە زۆری لە کام بەشی وێب بەکاردێت؟", "PHP is mainly used on which side of the web?", ["پاشەوەی سێرڤەر (Server-side)", "تەنها کیبۆرد", "شاشەی مۆبایل", "کێبڵی ئینتەرنێت"], ["Server-side", "Only keyboards", "Phone screens", "Internet cables"], 0, "PHP زۆرجار لەسەر سێرڤەر کاردەکات.", "PHP commonly runs on the server."),
-            question("CSS Flexbox چی چارەسەر دەکات؟", "What does CSS Flexbox help with?", ["ڕێکخستنی پێکهاتە و فۆرماتی رەیئاوت", "دروستکردنی وێرۆس", "کوژاندنەوەی Wi-Fi", "گۆڕینی زمان"], ["Layout alignment and distribution", "Making viruses", "Turning off Wi-Fi", "Changing language"], 0, "Flexbox ئامرازێکە بۆ ڕێکخستنی پێکهاتەکان.", "Flexbox is a layout tool."),
+            question("CSS Flexbox چی چارەسەر دەکات؟", "What does CSS Flexbox help with?", ["ڕێکخستنی پێکهاتە و ڕووکار", "دروستکردنی وێرۆس", "کوژاندنەوەی Wi-Fi", "گۆڕینی زمان"], ["Layout alignment and distribution", "Making viruses", "Turning off Wi-Fi", "Changing language"], 0, "Flexbox ئامرازێکە بۆ ڕێکخستنی پێکهاتەکان.", "Flexbox is a layout tool."),
             question("API بە سادەیی چییە؟", "In simple terms, what is an API?", ["ڕێگای گفتوگۆ و پەیوەندی بەرنامەکان", "تەنها جۆرێک یاری", "کۆدی نهێنی Wi-Fi", "ناوی کۆمپیوتەر"], ["A way for programs to communicate", "Only a game type", "A secret Wi-Fi code", "A computer name"], 0, "API ڕێگە دەدات سیستەمەکان زانیاری بگۆڕنەوە.", "An API lets systems exchange information."),
-            question("GitHub بۆ چی بەکاردێت؟", "What is GitHub known for?", ["میوانداریکردنی کۆد و گەشەپێدانی هاوبەش", "دروستکردنی قاوە", "تاقیکردنەوەی قوتابخانە", "وێنەگرتن"], ["Hosting code and collaboration", "Making coffee", "Taking exams", "Taking photos"], 0, "GitHub یارمەتیدەدات تیمەکان لەسەر کۆد هاوبەش کار بکەن.", "GitHub helps teams collaborate on code.")
+            question("GitHub بۆ چی بەکاردێت؟", "What is GitHub known for?", ["میوانداریکردنی کۆد و هاوکاری", "دروستکردنی قاوە", "تاقیکردنەوەی خوێندنگە", "وێنەگرتن"], ["Hosting code and collaboration", "Making coffee", "Taking exams", "Taking photos"], 0, "GitHub یارمەتیدەدات تیمەکان لەسەر کۆد هاوبەش کار بکەن.", "GitHub helps teams collaborate on code."),
+            question("SQL بە کاردێت بۆ پەیوەندیکردن لەگەڵ چی؟", "What is SQL used to communicate with?", ["بنکەدراوەکان (Databases)", "مانیتۆر", "ماوس", "چاپی پەیپەر"], ["Databases", "Monitors", "Mice", "Paper printing"], 0, "SQL زمانی مامەڵەکردنە لەگەڵ بنکەدراوەکان.", "SQL is used to manage and query databases.")
         ],
         hard: [
             question("Node.js چییە؟", "What is Node.js?", ["ڕانتایمی JavaScript لە دەرەوەی وێبگەڕ", "زمانێکی نوێی جیاواز", "سیستەمی کارپێکردن", "جۆری فایلی وێنە"], ["A JavaScript runtime environment", "A new language", "An operating system", "An image file type"], 0, "Node.js ڕێگە بە JavaScript دەدات لەسەر سێرڤەر کار بکات.", "Node.js runs JavaScript on the server side."),
@@ -250,11 +271,12 @@ const QUESTIONS = {
     },
     math: {
         easy: [
+            question("ڕووبەری (Area) ئەم لاکێشەیەی وێنەکە چەندە؟", "What is the area of this rectangle?", ["٢٤ سم²", "٢٠ سم²", "١٠ سم²", "١٢ سم²"], ["24 cm²", "20 cm²", "10 cm²", "12 cm²"], 0, "ڕووبەری لاکێشە = پانی × بەرزی (٦ × ٤ = ٢٤).", "Area = width × height (6 × 4 = 24).", SVG_ASSETS.rectMath),
+            question("ڕووبەری (Area) ئەم سێگۆشەیەی وێنەکە چەندە؟", "What is the area of this triangle?", ["٢٤ سم²", "٤٨ سم²", "١٤ سم²", "٢٠ سم²"], ["24 cm²", "48 cm²", "14 cm²", "20 cm²"], 0, "ڕووبەری سێگۆشە = ½ × بنکە × بەرزی (½ × ٨ × ٦ = ٢٤).", "Area = ½ × base × height (½ × 8 × 6 = 24).", SVG_ASSETS.triangleMath),
             question("٢ + ٢ چەندە؟", "What is 2 + 2?", ["٣", "٤", "٥", "٦"], ["3", "4", "5", "6"], 1, "٢ + ٢ = ٤.", "2 + 2 = 4."),
             question("٥ + ٣ چەندە؟", "What is 5 + 3?", ["٧", "١٠", "٩", "٨"], ["7", "10", "9", "8"], 3, "٥ + ٣ = ٨.", "5 + 3 = 8."),
             question("کام ژمارە تاکە؟", "Which number is odd?", ["٨", "١٢", "١٥", "٢٠"], ["8", "12", "15", "20"], 2, "١٥ بە ٢ دابەش نابێت.", "15 is not divisible by 2."),
-            question("١٠ − ٦ چەندە؟", "What is 10 − 6?", ["٤", "٣", "٥", "٦"], ["4", "3", "5", "6"], 0, "١٠ − ٦ = ٤.", "10 − 6 = 4."),
-            question("٤ × ٣ چەندە؟", "What is 4 × 3?", ["١٠", "١٢", "١٤", "١٦"], ["10", "12", "14", "16"], 1, "٤ × ٣ = ١٢.", "4 × 3 = 12.")
+            question("١٠ − ٦ چەندە؟", "What is 10 − 6?", ["٤", "٣", "٥", "٦"], ["4", "3", "5", "6"], 0, "١٠ − ٦ = ٤.", "10 − 6 = 4.")
         ],
         medium: [
             question("١٢ × ٣ چەندە؟", "What is 12 × 3?", ["٣٦", "٣٠", "٤٠", "٤٢"], ["36", "30", "40", "42"], 0, "١٢ × ٣ = ٣٦.", "12 × 3 = 36."),
@@ -273,6 +295,7 @@ const QUESTIONS = {
     },
     general: {
         easy: [
+            question("ئەم هەسارەیەی وێنەکە بە سیارەی سوور ناسراوە، ناوی چییە؟", "Which planet shown below is known as the Red Planet?", ["مەریخ (Mars)", "زۆهەل (Saturn)", "مشتەری (Jupiter)", "زەوی (Earth)"], ["Mars", "Saturn", "Jupiter", "Earth"], 0, "مەریخ بەهۆی ڕەنگەکەی بە سیارەی سوور ناسراوە.", "Mars is known as the Red Planet.", SVG_ASSETS.planetMars),
             question("خۆر چییە؟", "What is the Sun?", ["ئەستێرە", "هەسارە", "مانگ", "زەوی"], ["A star", "A planet", "The moon", "Earth"], 0, "خۆر ئەستێرەی سیستەمی خۆرەکییە.", "The Sun is the star in our solar system."),
             question("فۆرمۆڵی کیمیایی ئاو چییە؟", "What is the formula for water?", ["CO₂", "H₂O", "O₂", "NaCl"], ["CO₂", "H₂O", "O₂", "NaCl"], 1, "ئاو H₂O ـە.", "Water is H₂O."),
             question("زەوی چییە؟", "What is Earth?", ["ئەستێرە", "خۆر", "مانگ", "هەسارە"], ["A star", "The Sun", "The moon", "A planet"], 3, "زەوی هەسارەیەکە.", "Earth is a planet."),
@@ -282,13 +305,14 @@ const QUESTIONS = {
             question("پایتەختی فەڕەنسا چییە؟", "What is the capital of France?", ["لیۆن", "مارسی", "پاریس", "نیس"], ["Lyon", "Marseille", "Paris", "Nice"], 2, "پاریس پایتەختی فەڕەنساست.", "Paris is the capital of France."),
             question("یەک ساڵی پرش‌دار بە چەند ڕۆژە؟", "How many days are in a leap year?", ["٣٦٥", "٣٦٦", "٣٦٤", "٣٦٠"], ["365", "366", "364", "360"], 1, "ساڵی پرش‌دار ٣٦٦ ڕۆژی هەیە.", "A leap year has 366 days."),
             question("کامەیان بەرزترین شاخی جیهانە؟", "Which is the world's highest mountain?", ["K2", "ئێڤەرست", "ئارارات", "هەڵگورد"], ["K2", "Everest", "Ararat", "Halgurd"], 1, "شاخی ئێڤەرست بەرزترینە لەسەر ئاستی دەریا.", "Mount Everest is the highest above sea level."),
-            question("زمانی فەرمی و زۆربەی خەڵکی برازیل چییە؟", "What official language do most people in Brazil speak?", ["ئیسپانی", "پورتوگالی", "فەڕەنسی", "ئینگلیزی"], ["Spanish", "Portuguese", "French", "English"], 1, "زمانی فەرمی برازیل پورتوگالییە.", "Portuguese is Brazil's official language.")
+            question("زمانی فەرمی و زۆربەی خەڵکی برازیل چییە؟", "What official language do most people in Brazil speak?", ["ئیسپانی", "پورتوگالی", "فەڕەنسی", "ئینگلیزی"], ["Spanish", "Portuguese", "French", "English"], 1, "زمانی فەرمی برازیل پورتوگالییە.", "Portuguese is Brazil's official language."),
+            question("داهێنەری تیۆری یاساکانی ڕاکێشانی زەوی (Gravity) کێ بوو؟", "Who formulated the law of universal gravitation?", ["ئیسحاق نیوتن", "ئەلبێرت ئەنشتایین", "گالیلۆ", "تۆماس ئیدیسۆن"], ["Isaac Newton", "Albert Einstein", "Galileo", "Thomas Edison"], 0, "ئیسحاق نیوتن یاساکانی ڕاکێشانی دۆزییەوە.", "Isaac Newton discovered the law of gravity.")
         ],
         hard: [
             question("گەورەترین ئۆقیانوسی جیهان کامەیە؟", "Which is the largest ocean?", ["هیندی", "ئارام (پاسفیک)", "ئەتلەسی", "ئەرکتیکی"], ["Indian", "Pacific", "Atlantic", "Arctic"], 1, "ئۆقیانوسی ئارام گەورەترینە.", "The Pacific Ocean is the largest."),
-            question("کام سیارە بە «سیارەی سور» ناسراوە؟", "Which planet is called the Red Planet?", ["زۆهەل", "مەریخ", "زوهرە", "مشتەری"], ["Saturn", "Mars", "Venus", "Jupiter"], 1, "مەریخ بەهۆی ڕەنگی سوراوییەوە ناوبانگە.", "Mars is known for its reddish appearance."),
             question("DNA بە زۆری چی هەڵدەگرێت؟", "What does DNA primarily carry?", ["زانیارییە ژنێتییەکان", "خواردن", "ئاو", "کارەبا"], ["Genetic information", "Food", "Water", "Electricity"], 0, "DNA ڕێنمایی ژنێتییەکانی زیندووەران هەڵدەگرێت.", "DNA carries genetic instructions."),
-            question("کام توخم ژمارەی ئەتۆمی ٦ ـیە؟", "Which element has atomic number 6?", ["ئۆکسجین", "کاربۆن", "ئازۆت", "ئاسن"], ["Oxygen", "Carbon", "Nitrogen", "Iron"], 1, "کاربۆن ژمارەی ئەتۆمی ٦ ـیە.", "Carbon has atomic number 6.")
+            question("کام توخم ژمارەی ئەتۆمی ٦ ـیە؟", "Which element has atomic number 6?", ["ئۆکسجین", "کاربۆن", "ئازۆت", "ئاسن"], ["Oxygen", "Carbon", "Nitrogen", "Iron"], 1, "کاربۆن ژمارەی ئەتۆمی ٦ ـیە.", "Carbon has atomic number 6."),
+            question("پایتەختی کەنەدا چییە؟", "What is the capital of Canada?", ["تۆرۆنتۆ", "ڤانکۆڤەر", "ئۆتاوا", "مۆنتریال"], ["Toronto", "Vancouver", "Ottawa", "Montreal"], 2, "ئۆتاوا پایتەختی فەرمیی کەنەدایە.", "Ottawa is the official capital of Canada.")
         ]
     }
 };
@@ -430,6 +454,17 @@ function showQuestion() {
     $("pauseBanner").classList.add("hidden");
     const item = state.questions[state.index];
     const answers = shuffle(item.a[state.lang].map((answer, original) => ({ answer, original })));
+
+    // Render Image / SVG if present
+    const mediaContainer = $("questionMedia");
+    if (item.svg) {
+        mediaContainer.innerHTML = item.svg;
+        mediaContainer.classList.remove("hidden");
+    } else {
+        mediaContainer.innerHTML = "";
+        mediaContainer.classList.add("hidden");
+    }
+
     $("questionCounter").textContent = fmt(UI[state.lang].question, { current: num(state.index + 1), total: num(state.questions.length) });
     $("score").textContent = num(state.score);
     $("streak").textContent = num(state.streak);
