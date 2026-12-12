@@ -1,4 +1,4 @@
-const CACHE_NAME = "kurdistan-flag-quiz-v5";
+const CACHE_NAME = "kurdistan-flag-quiz-v6";
 const APP_SHELL = ["./", "./index.html", "./script.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
